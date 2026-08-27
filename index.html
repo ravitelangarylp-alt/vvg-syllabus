@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ವೇದ ವಿಜ್ಞಾನ ಗುರುಕುಲ - ಪಠ್ಯಕ್ರಮ ರೂಪರೇಷೆ V6 (Garden Theme)</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <!-- Google Fonts for better Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Anek+Kannada:wght@300;400;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Garden Inspired Color Palette */
+            --primary: #2E7D32;       /* Forest Green */
+            --primary-light: #4CAF50; /* Leaf Green */
+            --secondary: #81C784;     /* Soft Pastel Green */
+            --accent: #F57C00;        /* Marigold Orange (for contrast) */
+            
+            --bg-gradient-1: #e8f5e9; /* Very light mint */
+            --bg-gradient-2: #f1f8e9; /* Very light lime/yellowish green */
+            
+            --white: rgba(255, 255, 255, 0.95);
+            --text: #2e3d30;          /* Dark greenish-grey for text */
+            --border: #c8e6c9;        /* Soft green border */
+            --light-bg: #f3faf4;      /* Background for table headers/cols */
+        }
+
+        body { 
+            font-family: 'Anek Kannada', 'Poppins', sans-serif; 
+            background: linear-gradient(135deg, var(--bg-gradient-1) 0%, var(--bg-gradient-2) 100%);
+            background-attachment: fixed;
+            color: var(--text); 
+            margin: 0; 
+            padding: 20px; 
+        }
+
+        .container { 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            background-color: var(--white); 
+            padding: 35px; 
+            border-radius: 20px; /* Softer, rounded corners */
+            box-shadow: 0 10px 40px rgba(46, 125, 50, 0.08); /* Soft green shadow */
+            position: relative;
+            border: 1px solid rgba(255,255,255,0.5);
+            backdrop-filter: blur(10px);
+        }
+        
+        /* Discreet Download Button at Top Right */
+        .btn-discreet {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            background-color: transparent;
+            color: #8db596;
+            border: 1px solid #d3e3d6;
+            padding: 6px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-family: 'Anek Kannada', sans-serif;
+        }
+        .btn-discreet:hover {
+            background-color: #e8f5e9;
+            color: var(--primary);
+            border-color: var(--secondary);
+            box-shadow: 0 2px 8px rgba(46, 125, 50, 0.1);
+        }
+
+        h1 { 
+            text-align: center; 
+            color: var(--primary); 
+            margin-bottom: 5px; 
+            font-weight: 700;
+            font-size: 32px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+        h2 { 
+            text-align: center; 
+            color: var(--primary-light); 
+            margin-bottom: 5px; 
+            font-weight: 600;
+            font-size: 20px;
+        }
+        .header-section { 
+            border-bottom: 2px dashed var(--secondary); 
+            padding-bottom: 15px; 
+            margin-bottom: 25px; 
+        }
+        
+        .controls-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            background: #fafdfa;
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid #e1efe3;
+            margin-bottom: 25px;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.01);
+        }
+
+        .control-group { display: flex; flex-direction: column; gap: 10px; }
+        .control-group label { font-size: 15px; color: var(--primary); }
+        
+        /* Hidden Download Section */
+        .download-section {
+            display: none; 
+            grid-column: span 2;
+            background: linear-gradient(to right, #f3e5f5, #fce4ec); /* Very soft floral gradient */
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #f8bbd0;
+            margin-top: 10px;
+            animation: fadeIn 0.4s ease-out;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .download-section h3 { margin-top: 0; color: #880e4f; margin-bottom: 15px; font-size: 17px; border-bottom: 1px dashed #f06292; padding-bottom: 8px;}
+        .download-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        select, input[type="text"] { 
+            padding: 12px 15px; 
+            border: 1px solid var(--border); 
+            border-radius: 8px; 
+            font-size: 15px; 
+            width: 100%; 
+            box-sizing: border-box; 
+            font-family: 'Anek Kannada', 'Poppins', sans-serif;
+            background-color: #ffffff;
+            transition: all 0.3s;
+            color: #333;
+        }
+        select:focus, input[type="text"]:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+        }
+        select { cursor: pointer; font-weight: 600; color: var(--primary); }
+        
+        .btn { 
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white; 
+            border: none; 
+            padding: 10px 18px; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            font-size: 14px; 
+            font-weight: 600; 
+            transition: all 0.3s; 
+            box-shadow: 0 4px 10px rgba(46, 125, 50, 0.2);
+            font-family: 'Anek Kannada', sans-serif;
+        }
+        .btn:hover { 
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(46, 125, 50, 0.3);
+        }
+        
+        /* Specific Download Buttons */
+        .btn-dl-global { background: linear-gradient(135deg, #00796B, #009688); box-shadow: 0 4px 10px rgba(0, 150, 136, 0.2);}
+        .btn-dl-global:hover { box-shadow: 0 6px 15px rgba(0, 150, 136, 0.3); }
+        
+        .btn-dl-vyak { background: linear-gradient(135deg, #E65100, #F57C00); box-shadow: 0 4px 10px rgba(245, 124, 0, 0.2);}
+        .btn-dl-vyak:hover { box-shadow: 0 6px 15px rgba(245, 124, 0, 0.3); }
+        
+        .btn-dl-ved { background: linear-gradient(135deg, #0277BD, #039BE5); box-shadow: 0 4px 10px rgba(3, 155, 229, 0.2);}
+        .btn-dl-ved:hover { box-shadow: 0 6px 15px rgba(3, 155, 229, 0.3); }
+
+        .btn-add-small { 
+            background-color: var(--secondary); 
+            color: #1b5e20; 
+            border: 1px solid #66bb6a; 
+            padding: 6px 12px; 
+            border-radius: 6px; 
+            font-size: 13px; 
+            cursor: pointer; 
+            margin-top: 8px; 
+            width: 100%; 
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .btn-add-small:hover { background-color: var(--primary-light); color: white; }
+        
+        .btn-remove { 
+            background-color: #ffcdd2; 
+            color: #c62828; 
+            border: none; 
+            padding: 8px 12px; 
+            font-size: 14px; 
+            border-radius: 6px; 
+            cursor: pointer; 
+            transition: all 0.2s;
+        }
+        .btn-remove:hover { background-color: #e53935; color: white; }
+
+        /* Beautiful Table Design */
+        table { 
+            width: 100%; 
+            border-collapse: separate; 
+            border-spacing: 0;
+            margin-bottom: 20px; 
+            border-radius: 12px;
+            overflow: hidden; /* For rounded corners on table */
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03); 
+            border: 1px solid #e0e0e0;
+        }
+        th, td { 
+            border-bottom: 1px solid #e8f5e9; 
+            border-right: 1px solid #e8f5e9;
+            padding: 12px; 
+            text-align: left; 
+            vertical-align: top; 
+        }
+        th:last-child, td:last-child { border-right: none; }
+        tr:last-child td { border-bottom: none; }
+        
+        th { 
+            background: var(--primary); 
+            color: white; 
+            text-align: center; 
+            font-size: 15px;
+            font-weight: 600;
+            padding: 15px 10px;
+        }
+        
+        .class-col { 
+            background-color: #f1f8e9; 
+            text-align: center; 
+            vertical-align: middle; 
+            width: 110px; 
+            color: var(--primary);
+            border-right: 2px solid #dcedc8 !important; /* Emphasize class column */
+        }
+        
+        input[type="text"].subject-input { 
+            font-weight: 600; 
+            background-color: #fff; 
+            color: var(--primary);
+            border: 1px solid transparent;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        input[type="text"].detail-input { 
+            font-size: 14px; 
+            background-color: #fafafa;
+            border: 1px solid transparent;
+        }
+        
+        input[type="text"].subject-input:focus, input[type="text"].detail-input:focus {
+            border: 1px solid var(--secondary);
+            background-color: #fff;
+        }
+
+        .tag-select { 
+            background-color: #e8f5e9; 
+            color: #2e7d32; 
+            border: none;
+            padding: 8px;
+        }
+
+        /* Hover effect on table rows */
+        tbody tr:hover { background-color: #fcfdfc; }
+
+        .toast { 
+            visibility: hidden; 
+            min-width: 250px; 
+            background: linear-gradient(135deg, var(--primary), var(--primary-light)); 
+            color: white; 
+            text-align: center; 
+            border-radius: 30px; 
+            padding: 12px 25px; 
+            position: fixed; 
+            z-index: 100; 
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 30px; 
+            font-size: 16px; 
+            box-shadow: 0 10px 20px rgba(46, 125, 50, 0.3);
+            font-weight: 600;
+        }
+        .toast.show { 
+            visibility: visible; 
+            animation: popup 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55), fadeout 0.5s 2.5s forwards; 
+        }
+        
+        @keyframes popup { 
+            from { bottom: -50px; opacity: 0; } 
+            to { bottom: 30px; opacity: 1; } 
+        }
+        @keyframes fadeout { 
+            from { bottom: 30px; opacity: 1; } 
+            to { bottom: 0; opacity: 0; } 
+        }
+        
+        @media print { .controls-grid, .btn-discreet { display: none; } body { padding: 0; background: white; } .container { box-shadow: none; padding: 0; border: none;} }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Discreet Download Trigger -->
+    <button class="btn-discreet" onclick="toggleDownloads()" title="ಡೌನ್‌ಲೋಡ್ ಆಯ್ಕೆಗಳು (Downloads)">🍃 ಡೌನ್‌ಲೋಡ್</button>
+
+    <div class="header-section">
+        <h1>🌿 ವೇದ ವಿಜ್ಞಾನ ಗುರುಕುಲ 🌿</h1>
+        <h2>ವಿಸ್ತೃತ ಪಠ್ಯಕ್ರಮ (Syllabus) ವ್ಯವಸ್ಥೆ</h2>
+    </div>
+
+    <div class="controls-grid">
+        <div class="control-group">
+            <label for="ganaSelect"><strong>೧. ಗಣ (ವರ್ಷ) ಆಯ್ಕೆಮಾಡಿ:</strong></label>
+            <select id="ganaSelect" onchange="renderTable()">
+                <option value="0">೧. ತಪೋಗಣ (1ನೇ ವರ್ಷ)</option>
+                <option value="1">೨. ತೇಜೋಗಣ (2ನೇ ವರ್ಷ)</option>
+                <option value="2">೩. ಓಜೋಗಣ (3ನೇ ವರ್ಷ)</option>
+                <option value="3" selected>೪. ವರ್ಚೋಗಣ (4ನೇ ವರ್ಷ)</option>
+                <option value="4">೫. ಪ್ರಯೋಗಣ (5ನೇ ವರ್ಷ)</option>
+                <option value="5">೬. ಶ್ರೇಯೋಗಣ (6ನೇ ವರ್ಷ)</option>
+                <option value="6">೭. ಭ್ರಾಜೋಗಣ (7ನೇ ವರ್ಷ)</option>
+                <option value="7">೮. ಯಶೋಗಣ (8ನೇ ವರ್ಷ)</option>
+            </select>
+        </div>
+        
+        <div class="control-group">
+            <label for="filterSelect"><strong>೨. ಸ್ಕ್ರೀನ್ ಮೇಲೆ ವೀಕ್ಷಿಸುವ ಫಿಲ್ಟರ್ (View Filter):</strong></label>
+            <select id="filterSelect" onchange="renderTable()">
+                <option value="all">🌺 ಸಂಪೂರ್ಣ ಪಠ್ಯಕ್ರಮ (ಎಲ್ಲವೂ)</option>
+                <option value="vyakarana">📙 ವ್ಯಾಕರಣ + ಸಾಮಾನ್ಯ ತರಗತಿಗಳು ಮಾತ್ರ</option>
+                <option value="vedanta">📘 ವೇದಾಂತ + ಸಾಮಾನ್ಯ ತರಗತಿಗಳು ಮಾತ್ರ</option>
+                <option value="common">🌱 ಕೇವಲ ಸಾಮಾನ್ಯ (Common) ತರಗತಿಗಳು</option>
+            </select>
+        </div>
+
+        <!-- HIDDEN DOWNLOAD SECTION -->
+        <div class="download-section" id="downloadSection">
+            <h3>📥 ಎಕ್ಸೆಲ್ ಡೌನ್‌ಲೋಡ್ ಆಯ್ಕೆಗಳು (Excel Download)</h3>
+            <div class="download-buttons">
+                <button class="btn" onclick="exportCurrentGana()">📄 ಪ್ರಸ್ತುತ ಗಣ ಮಾತ್ರ</button>
+                <button class="btn btn-dl-vyak" onclick="exportGlobal('vyakarana')">📙 ಕೇವಲ ವ್ಯಾಕರಣ</button>
+                <button class="btn btn-dl-ved" onclick="exportGlobal('vedanta')">📘 ಕೇವಲ ವೇದಾಂತ</button>
+                <button class="btn btn-dl-global" onclick="exportGlobal('all')">📚 ಸಂಪೂರ್ಣ ಪಠ್ಯಕ್ರಮ (ಎಲ್ಲಾ 8 ವರ್ಷಗಳು)</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="tableContainer"></div>
+</div>
+
+<div id="toastMessage" class="toast">✨ ಮಾಹಿತಿ ಸೇವ್ ಆಗಿದೆ! (Auto-saved)</div>
+
+<script>
+    const months = ["ಜೂನ್", "ಜುಲೈ", "ಆಗಸ್ಟ್", "ಸೆಪ್ಟೆಂಬರ್", "ಅಕ್ಟೋಬರ್", "ನವೆಂಬರ್", "ಡಿಸೆಂಬರ್", "ಜನವರಿ", "ಫೆಬ್ರವರಿ", "ಮಾರ್ಚ್"];
+    const satras = ["ಸತ್ರ ೧ - ವಿಭಾಗ ೧", "ಸತ್ರ ೧ - ವಿಭಾಗ ೨", "ಸತ್ರ ೨ - ವಿಭಾಗ ೧", "ಸತ್ರ ೨ - ವಿಭಾಗ ೨"];
+    const ganaNames = ["ತಪೋಗಣ", "ತೇಜೋಗಣ", "ಓಜೋಗಣ", "ವರ್ಚೋಗಣ", "ಪ್ರಯೋಗಣ", "ಶ್ರೇಯೋಗಣ", "ಭ್ರಾಜೋಗಣ", "ಯಶೋಗಣ"];
+    
+    let appData = JSON.parse(localStorage.getItem('vedavijnana_syllabus_v3')) || {};
+
+    function initDataForGana(ganaIndex) {
+        if (!appData[ganaIndex]) appData[ganaIndex] = {};
+        for (let i = 1; i <= 6; i++) {
+            if (!appData[ganaIndex][i]) appData[ganaIndex][i] = [];
+        }
+    }
+
+    function getColumns(ganaIndex) {
+        return (ganaIndex < 2) ? months : satras; 
+    }
+
+    function toggleDownloads() {
+        const dlSection = document.getElementById("downloadSection");
+        if(dlSection.style.display === "none" || dlSection.style.display === "") {
+            dlSection.style.display = "block";
+        } else {
+            dlSection.style.display = "none";
+        }
+    }
+
+    function renderTable() {
+        const ganaIndex = parseInt(document.getElementById("ganaSelect").value);
+        const filter = document.getElementById("filterSelect").value;
+        const container = document.getElementById("tableContainer");
+        
+        initDataForGana(ganaIndex);
+        const showTags = ganaIndex >= 3;
+        const columns = getColumns(ganaIndex);
+
+        let html = `<table><thead><tr>`;
+        html += `<th>ತರಗತಿ</th>`;
+        html += `<th style="width: 20%;">ವಿಷಯ (Subject)</th>`;
+        if (showTags) html += `<th>ವಿಭಾಗ (Tag)</th>`;
+        
+        columns.forEach(col => { html += `<th>${col}</th>`; });
+        html += `<th>ಕ್ರಿಯೆ</th>`;
+        html += `</tr></thead><tbody>`;
+
+        for (let c = 1; c <= 6; c++) {
+            let entries = appData[ganaIndex][c];
+            
+            let filteredEntries = entries.map((entry, originalIndex) => ({...entry, originalIndex}))
+                .filter(e => {
+                    if (!showTags) return true; 
+                    const tag = e.tag || "ಸಾಮಾನ್ಯ (Common)";
+                    if (filter === 'all') return true;
+                    if (filter === 'common' && tag === 'ಸಾಮಾನ್ಯ (Common)') return true;
+                    if (filter === 'vyakarana' && (tag === 'ವ್ಯಾಕರಣ' || tag === 'ಸಾಮಾನ್ಯ (Common)')) return true;
+                    if (filter === 'vedanta' && (tag === 'ವೇದಾಂತ' || tag === 'ಸಾಮಾನ್ಯ (Common)')) return true;
+                    return false;
+                });
+
+            if (filteredEntries.length === 0) {
+                html += `<tr>`;
+                html += `<td class="class-col"><strong style="font-size:16px;">ಕ್ಲಾಸ್ ${c}</strong><br><button class="btn-add-small" onclick="addEntry(${c})">+ ಸೇರಿಸಿ</button></td>`;
+                html += `<td colspan="${showTags ? columns.length + 3 : columns.length + 2}" style="text-align:center; color:#95a5a6; padding:30px; font-style:italic;">
+                            ಈ ಫಿಲ್ಟರ್ ಅಡಿಯಲ್ಲಿ ಕ್ಲಾಸ್ ${c} ಗೆ ಯಾವುದೇ ಮಾಹಿತಿಯಿಲ್ಲ. ಎಡಭಾಗದಲ್ಲಿರುವ '+ ಸೇರಿಸಿ' ಬಟನ್ ಒತ್ತಿ.
+                         </td>`;
+                html += `</tr>`;
+                continue;
+            }
+
+            filteredEntries.forEach((entry, idx) => {
+                const origIdx = entry.originalIndex;
+                html += `<tr>`;
+                
+                if (idx === 0) {
+                    html += `<td class="class-col" rowspan="${filteredEntries.length}">
+                                <strong style="font-size:16px;">ಕ್ಲಾಸ್ ${c}</strong><br>
+                                <button class="btn-add-small" onclick="addEntry(${c})">+ ಸೇರಿಸಿ</button>
+                             </td>`;
+                }
+
+                html += `<td><input type="text" class="subject-input" value="${entry.sub || ''}" placeholder="ವಿಷಯ ನಮೂದಿಸಿ..." onchange="updateField(${c}, ${origIdx}, 'sub', this.value)"></td>`;
+                
+                if (showTags) {
+                    const t = entry.tag || "ಸಾಮಾನ್ಯ (Common)";
+                    html += `<td>
+                                <select class="tag-select" onchange="updateField(${c}, ${origIdx}, 'tag', this.value)">
+                                    <option value="ಸಾಮಾನ್ಯ (Common)" ${t==='ಸಾಮಾನ್ಯ (Common)'?'selected':''}>ಸಾಮಾನ್ಯ (Common)</option>
+                                    <option value="ವ್ಯಾಕರಣ" ${t==='ವ್ಯಾಕರಣ'?'selected':''}>ವ್ಯಾಕರಣ</option>
+                                    <option value="ವೇದಾಂತ" ${t==='ವೇದಾಂತ'?'selected':''}>ವೇದಾಂತ</option>
+                                </select>
+                             </td>`;
+                }
+
+                for (let j = 0; j < columns.length; j++) {
+                    let detVal = (entry.det && entry.det[j]) ? entry.det[j] : "";
+                    html += `<td><input type="text" class="detail-input" value="${detVal}" placeholder="ವಿವರ ಟೈಪ್ ಮಾಡಿ..." onchange="updateDetailField(${c}, ${origIdx}, ${j}, this.value)"></td>`;
+                }
+
+                html += `<td style="text-align:center; vertical-align:middle;"><button class="btn-remove" onclick="removeEntry(${c}, ${origIdx})" title="ಅಳಿಸಿ (Delete)">🗑️</button></td>`;
+                html += `</tr>`;
+            });
+        }
+
+        html += `</tbody></table>`;
+        container.innerHTML = html;
+    }
+
+    function addEntry(classNum) {
+        const ganaIndex = parseInt(document.getElementById("ganaSelect").value);
+        const filter = document.getElementById("filterSelect").value;
+        const columnsCount = getColumns(ganaIndex).length;
+        
+        let defaultTag = "ಸಾಮಾನ್ಯ (Common)";
+        if(ganaIndex >= 3) {
+            if(filter === 'vyakarana') defaultTag = "ವ್ಯಾಕರಣ";
+            if(filter === 'vedanta') defaultTag = "ವೇದಾಂತ";
+        }
+
+        appData[ganaIndex][classNum].push({ tag: defaultTag, sub: "", det: Array(columnsCount).fill("") });
+        saveToLocal();
+        renderTable();
+    }
+
+    function removeEntry(classNum, originalIndex) {
+        if(confirm("ಈ ವಿಷಯವನ್ನು ಅಳಿಸಲು ನೀವು ಖಚಿತವೇ?")) {
+            const ganaIndex = parseInt(document.getElementById("ganaSelect").value);
+            appData[ganaIndex][classNum].splice(originalIndex, 1);
+            saveToLocal();
+            renderTable();
+        }
+    }
+
+    function updateField(classNum, originalIndex, field, value) {
+        const ganaIndex = parseInt(document.getElementById("ganaSelect").value);
+        appData[ganaIndex][classNum][originalIndex][field] = value;
+        saveToLocal();
+    }
+
+    function updateDetailField(classNum, originalIndex, detailIndex, value) {
+        const ganaIndex = parseInt(document.getElementById("ganaSelect").value);
+        if(!appData[ganaIndex][classNum][originalIndex].det) {
+            appData[ganaIndex][classNum][originalIndex].det = [];
+        }
+        appData[ganaIndex][classNum][originalIndex].det[detailIndex] = value;
+        saveToLocal();
+    }
+
+    function saveToLocal() {
+        localStorage.setItem('vedavijnana_syllabus_v3', JSON.stringify(appData));
+        showToast();
+    }
+
+    // Export 1: Single Gana Export (Based on current dropdowns)
+    function exportCurrentGana() {
+        const ganaSelect = document.getElementById("ganaSelect");
+        const filterSelect = document.getElementById("filterSelect");
+        const ganaName = ganaSelect.options[ganaSelect.selectedIndex].text;
+        const filter = filterSelect.value;
+        const ganaIndex = parseInt(ganaSelect.value);
+        
+        const wb = XLSX.utils.book_new();
+        const ws = createSheetForGana(ganaIndex, filter);
+        
+        if(!ws) { alert("ಡೌನ್‌ಲೋಡ್ ಮಾಡಲು ಯಾವುದೇ ಡೇಟಾ ಇಲ್ಲ!"); return; }
+        
+        XLSX.utils.book_append_sheet(wb, ws, "Syllabus");
+        const fileName = `Vedavijnana_${ganaName.split(" ")[1]}_${filter}.xlsx`;
+        XLSX.writeFile(wb, fileName);
+    }
+
+    // Export 2: Global Export (All 8 Ganas with specific filter)
+    function exportGlobal(filterType) {
+        const wb = XLSX.utils.book_new();
+        let hasAnyData = false;
+
+        for (let g = 0; g < 8; g++) {
+            const ws = createSheetForGana(g, filterType);
+            if(ws) {
+                hasAnyData = true;
+                XLSX.utils.book_append_sheet(wb, ws, ganaNames[g]);
+            } else {
+                // Append empty sheet to maintain structure
+                const emptyWs = XLSX.utils.aoa_to_sheet([["ಮಾಹಿತಿ ಲಭ್ಯವಿಲ್ಲ (No Data)"]]);
+                XLSX.utils.book_append_sheet(wb, emptyWs, ganaNames[g]);
+            }
+        }
+
+        if(!hasAnyData) { alert("ಡೌನ್‌ಲೋಡ್ ಮಾಡಲು ಯಾವುದೇ ಡೇಟಾ ಇಲ್ಲ!"); return; }
+
+        let fileName = "Vedavijnana_Gurukula";
+        if(filterType === 'vyakarana') fileName += "_Vyakarana_Syllabus";
+        if(filterType === 'vedanta') fileName += "_Vedanta_Syllabus";
+        if(filterType === 'all') fileName += "_Complete_Syllabus";
+        
+        XLSX.writeFile(wb, fileName + ".xlsx");
+    }
+
+    // Helper to generate a sheet for a specific Gana and Filter
+    function createSheetForGana(ganaIndex, filter) {
+        const showTags = ganaIndex >= 3;
+        const columns = getColumns(ganaIndex);
+        const rows = [];
+        
+        const headers = ["ತರಗತಿ (Class)", "ವಿಷಯ (Subject)"];
+        if(showTags) headers.push("ವಿಭಾಗ (Tag)");
+        columns.forEach(c => headers.push(c));
+        rows.push(headers);
+
+        let hasData = false;
+
+        for (let c = 1; c <= 6; c++) {
+            let entries = appData[ganaIndex] && appData[ganaIndex][c] ? appData[ganaIndex][c] : [];
+            
+            let filteredEntries = entries.filter(e => {
+                if (!showTags) return true; // Years 1-3 have no tags, show for all filters
+                const tag = e.tag || "ಸಾಮಾನ್ಯ (Common)";
+                if (filter === 'all') return true;
+                if (filter === 'common' && tag === 'ಸಾಮಾನ್ಯ (Common)') return true;
+                if (filter === 'vyakarana' && (tag === 'ವ್ಯಾಕರಣ' || tag === 'ಸಾಮಾನ್ಯ (Common)')) return true;
+                if (filter === 'vedanta' && (tag === 'ವೇದಾಂತ' || tag === 'ಸಾಮಾನ್ಯ (Common)')) return true;
+                return false;
+            });
+
+            filteredEntries.forEach(entry => {
+                hasData = true;
+                const rowData = [];
+                rowData.push(`ಕ್ಲಾಸ್ ${c}`);
+                rowData.push(entry.sub || "");
+                if (showTags) rowData.push(entry.tag || "ಸಾಮಾನ್ಯ (Common)");
+                
+                columns.forEach((col, idx) => {
+                    rowData.push(entry.det && entry.det[idx] ? entry.det[idx] : "");
+                });
+                rows.push(rowData);
+            });
+        }
+
+        return hasData ? XLSX.utils.aoa_to_sheet(rows) : null;
+    }
+
+    function showToast() {
+        const toast = document.getElementById("toastMessage");
+        toast.className = "toast show";
+        setTimeout(function(){ toast.className = toast.className.replace("show", ""); }, 3000);
+    }
+
+    window.onload = function() {
+        document.getElementById("ganaSelect").value = "3";
+        renderTable();
+    };
+
+</script>
+</body>
+</html>
